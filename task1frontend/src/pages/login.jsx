@@ -19,12 +19,17 @@ function Login() {
         e.preventDefault();
         try {
             const response = await API.post("login/", formData);
+            // Save JWT tokens
+            localStorage.setItem("access", response.data.access);
+            localStorage.setItem("refresh", response.data.refresh);
+            
+            // Navigate to dashboard
             navigate("/dashboard", {
             state: {
                 username: formData.username,
                 profilePicture: response.data.profile_picture
-            }
-            });
+                }
+                });
         } catch (error) {
             console.log(error.response?.data);
             alert("Invalid username or password!");
