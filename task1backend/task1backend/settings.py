@@ -142,12 +142,7 @@ MAILERS = {
 }
 
 REST_FRAMEWORK = {
-    'DEFAULT_AUTHENTICATION_CLASSES': (
-        'task1.authentication.ProfileJWTAuthentication',
-    ),
-}
-
-SIMPLE_JWT = {
-    'ACCESS_TOKEN_LIFETIME': timedelta(minutes=5),
-    'REFRESH_TOKEN_LIFETIME': timedelta(days=1),
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'task1.authentication.CustomJWTAuthentication',
+    ],
 }

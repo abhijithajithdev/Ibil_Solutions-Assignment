@@ -1,5 +1,5 @@
 task1backend/victor
 task1backend/media
 task1backend/settings.py
-
+task1backend/redis_client.py
 task1frontend/node_modules
